@@ -24,9 +24,13 @@ Check a stick under **Settings → My Fire TV → About**.
 
 ## Setting your link
 
-Pick any one of these:
+On first run the app opens a **Set up this sign** screen (with a **Use the demo sign**
+button). If someone skips it, the TV shows a built-in screen telling them to press Menu.
 
-1. **Before building:** change `defaultSignageUrl` in `app/build.gradle.kts`.
+To set or change the link, pick any one of these:
+
+1. **Before building (your own builds only):** set `defaultSignageUrl` in `app/build.gradle.kts`
+   so sticks start on your page with no set-up. Leave it empty for the public app.
 2. **On the stick:** press the remote's **Menu (≡)** button while the player is showing.
    Change the link, reload time or desktop mode and choose **Save**.
 3. **Over ADB from your computer:**

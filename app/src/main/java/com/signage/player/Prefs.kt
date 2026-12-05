@@ -6,9 +6,13 @@ import android.content.Context
 class Prefs(context: Context) {
     private val sp = context.getSharedPreferences("signage", Context.MODE_PRIVATE)
 
+    /** The page to show; empty until someone sets the sign up. */
     var url: String
         get() = sp.getString(KEY_URL, null)?.takeIf { it.isNotBlank() } ?: BuildConfig.DEFAULT_URL
         set(value) = sp.edit().putString(KEY_URL, value.trim()).apply()
+
+    val isConfigured: Boolean
+        get() = isValidUrl(url)
 
     /** Reload the page every N minutes. 0 turns timed reloads off. */
     var reloadMinutes: Int
@@ -24,6 +28,14 @@ class Prefs(context: Context) {
         private const val KEY_URL = "url"
         private const val KEY_RELOAD = "reload_minutes"
         private const val KEY_DESKTOP = "desktop_mode"
+
+        /** Lets people type "example.com" with the remote and still get a working link. */
+        fun normalizeUrl(url: String): String {
+            val u = url.trim()
+            return if (u.isNotEmpty() && !u.lowercase().startsWith("http://") &&
+                !u.lowercase().startsWith("https://")
+            ) "https://$u" else u
+        }
 
         fun isValidUrl(url: String): Boolean {
             val u = url.trim().lowercase()

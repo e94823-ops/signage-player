@@ -85,6 +85,12 @@ class MainActivity : Activity() {
         hideSystemBars()
         registerNetworkWatcher()
         loadPage()
+
+        // First run: go straight to set-up. Backing out leaves the welcome screen,
+        // which explains how to get back here.
+        if (savedInstanceState == null && !prefs.isConfigured) {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -188,6 +194,15 @@ class MainActivity : Activity() {
 
     private fun loadPage() {
         handler.removeCallbacks(retryLoad)
+        if (!prefs.isConfigured) {
+            // Not set up yet: show the built-in "press Menu" screen (works offline).
+            Log.i(TAG, "No page set; showing welcome screen")
+            pageFailed = false
+            loadedUrl = prefs.url
+            statusText.visibility = View.GONE
+            webView?.loadUrl(WELCOME_URL)
+            return
+        }
         val url = prefs.url
         Log.i(TAG, "Loading $url")
         pageFailed = false
@@ -198,7 +213,7 @@ class MainActivity : Activity() {
     private fun scheduleTimedReload() {
         handler.removeCallbacks(timedReload)
         val minutes = prefs.reloadMinutes
-        if (minutes > 0) handler.postDelayed(timedReload, minutes * 60_000L)
+        if (minutes > 0 && prefs.isConfigured) handler.postDelayed(timedReload, minutes * 60_000L)
     }
 
     private fun showError(message: String) {
@@ -330,7 +345,7 @@ class MainActivity : Activity() {
 
     /** Lets the link be set over ADB: am start ... --es url https://... */
     private fun applyUrlFromIntent(intent: Intent?): Boolean {
-        val url = intent?.getStringExtra(EXTRA_URL) ?: return false
+        val url = Prefs.normalizeUrl(intent?.getStringExtra(EXTRA_URL) ?: return false)
         if (!Prefs.isValidUrl(url)) {
             Log.w(TAG, "Ignoring invalid url extra: $url")
             return false
@@ -355,6 +370,7 @@ class MainActivity : Activity() {
         private const val TAG = "SignagePlayer"
         const val EXTRA_URL = "url"
         private const val RETRY_DELAY_MS = 30_000L
+        private const val WELCOME_URL = "file:///android_asset/welcome.html"
         private const val DESKTOP_USER_AGENT =
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 " +
                 "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"

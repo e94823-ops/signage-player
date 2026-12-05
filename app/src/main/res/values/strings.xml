@@ -2,12 +2,16 @@
 <resources>
     <string name="app_name">Signage Player</string>
     <string name="status_retrying">Can\'t load the page (%1$s). Trying again in 30 seconds…</string>
-    <string name="settings_title">Signage settings</string>
+    <string name="settings_title">Sign settings</string>
+    <string name="settings_title_first">Set up this sign</string>
+    <string name="settings_first_lede">Enter the link to the web page this TV should show. To try it first, choose Use the demo sign.</string>
+    <string name="settings_use_demo">Use the demo sign</string>
+    <string name="settings_later">Not now</string>
     <string name="settings_url">Page link</string>
     <string name="settings_reload">Reload every … minutes (0 = never)</string>
     <string name="settings_desktop">Show the desktop version of the page</string>
     <string name="settings_save">Save</string>
     <string name="settings_cancel">Cancel</string>
-    <string name="settings_bad_url">The link must start with http:// or https://</string>
+    <string name="settings_bad_url">Enter a web link, such as example.com/sign</string>
     <string name="settings_hint">Open this screen any time with the remote\'s Menu (≡) button.</string>
 </resources>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signage Player</title>
+  <style>
+    /* Shown when no page has been set. Built into the app, so it works offline. */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: #f3eee3;
+      color: #1a1714;
+      font-family: Charter, "Bitstream Charter", "Iowan Old Style", Palatino, Georgia, serif;
+      overflow: hidden;
+    }
+    .wrap {
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 5vw;
+      padding: 0 7vw;
+    }
+    .eyebrow {
+      font-family: system-ui, Roboto, sans-serif;
+      font-size: 1.3vw;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #c2410c;
+      margin: 0 0 1.6vw;
+    }
+    h1 { font-size: 5.2vw; line-height: 1.02; letter-spacing: -.02em; margin: 0 0 2.4vw; }
+    p {
+      font-family: system-ui, Roboto, sans-serif;
+      font-size: 1.75vw;
+      line-height: 1.5;
+      color: #4a443c;
+      margin: 0 0 1.2vw;
+      max-width: 40ch;
+    }
+    p strong { color: #1a1714; }
+
+    /* A drawing of the remote, pointing at the Menu button. */
+    .remote {
+      justify-self: center;
+      position: relative;
+      width: 13vw;
+      height: 44vh;
+      background: #1a1714;
+      border-radius: 6.5vw;
+      box-shadow: 1vw 1vw 0 rgba(26, 23, 20, .15);
+    }
+    .ring {
+      position: absolute;
+      top: 6vh;
+      left: 50%;
+      width: 8vw;
+      height: 8vw;
+      transform: translateX(-50%);
+      border: .5vw solid #3a342c;
+      border-radius: 50%;
+    }
+    .btn {
+      position: absolute;
+      width: 2.6vw;
+      height: 2.6vw;
+      border-radius: 50%;
+      background: #3a342c;
+    }
+    .b1 { top: calc(6vh + 10vw); left: 2.4vw; }
+    .b2 { top: calc(6vh + 10vw); left: 5.2vw; }
+    .menu {
+      top: calc(6vh + 10vw);
+      left: 8vw;
+      background: #c2410c;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font: 700 1.5vw/1 system-ui, sans-serif;
+      animation: glow 1.6s ease-in-out infinite;
+    }
+    @keyframes glow {
+      50% { box-shadow: 0 0 0 1vw rgba(194, 65, 12, .35); }
+    }
+    .callout {
+      position: absolute;
+      top: calc(6vh + 10.4vw);
+      left: 14.6vw;
+      white-space: nowrap;
+      font-family: system-ui, Roboto, sans-serif;
+      font-size: 1.5vw;
+      font-weight: 700;
+      padding-left: 1.4vw;
+      border-left: .3vw solid #c2410c;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Signage Player</p>
+      <h1>This TV isn't showing a page yet.</h1>
+      <p>Press <strong>Menu (≡)</strong> on the remote and enter the link to your web page.</p>
+      <p>Just trying it out? Choose <strong>Use the demo sign</strong> on that screen.</p>
+    </div>
+    <div class="remote" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="btn b1"></div>
+      <div class="btn b2"></div>
+      <div class="btn menu">≡</div>
+      <div class="callout">Menu</div>
+    </div>
+  </div>
+</body>
+</html>
