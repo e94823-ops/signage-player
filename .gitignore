@@ -11,3 +11,4 @@ node_modules/
 branding/preview*.png
 branding/appstore/preview-*.png
 *.apk
+branding/focus-preview/
