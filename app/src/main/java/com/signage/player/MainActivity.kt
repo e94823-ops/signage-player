@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
 import android.view.View
@@ -27,6 +28,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.TextView
+import android.widget.Toast
 
 /**
  * Full-screen signage player: shows one web page, keeps the screen on,
@@ -42,6 +44,7 @@ class MainActivity : Activity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private var pageFailed = false
+    private var lastBackPress = 0L
     /** The link last asked for (not webView.url, which changes when the site redirects). */
     private var loadedUrl: String? = null
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
@@ -140,10 +143,23 @@ class MainActivity : Activity() {
                     chromeClient.onHideCustomView()
                     return true
                 }
-                // Signage should not be closed by an accidental Back press.
-                // Go back inside the page if it navigated somewhere, otherwise ignore.
-                // (The Home button always leaves the app.)
-                webView?.let { if (it.canGoBack()) it.goBack() }
+                // Go back inside the page if it navigated somewhere.
+                webView?.let {
+                    if (it.canGoBack()) {
+                        it.goBack()
+                        return true
+                    }
+                }
+                // A single accidental press must not close the sign, but people must be
+                // able to leave without Home (Amazon Fire TV test criteria): a second
+                // press within a few seconds closes the app.
+                val now = SystemClock.elapsedRealtime()
+                if (now - lastBackPress < BACK_EXIT_WINDOW_MS) {
+                    finish()
+                } else {
+                    lastBackPress = now
+                    Toast.makeText(this, R.string.back_again_to_exit, Toast.LENGTH_SHORT).show()
+                }
                 return true
             }
         }
@@ -370,6 +386,7 @@ class MainActivity : Activity() {
         private const val TAG = "SignagePlayer"
         const val EXTRA_URL = "url"
         private const val RETRY_DELAY_MS = 30_000L
+        private const val BACK_EXIT_WINDOW_MS = 3_000L
         private const val WELCOME_URL = "file:///android_asset/welcome.html"
         private const val DESKTOP_USER_AGENT =
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 " +

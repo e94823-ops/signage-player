@@ -20,7 +20,8 @@ Check a stick under **Settings → My Fire TV → About**.
 - Allows protected (DRM) video on the page; camera and microphone requests are always refused.
 - Opens by itself when the stick starts up (see "Starting at boot" below).
 - "Desktop mode" (on by default) asks sites for their desktop layout, like Fully Kiosk's setting.
-- Back button can't close it by accident. The Home button still leaves the app.
+- One Back press can't close it by accident; pressing Back twice within 3 seconds closes it.
+  The Home button still leaves the app.
 
 ## Setting your link
 

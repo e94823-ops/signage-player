@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  /* Approval preview: how the banner and icon sit on a dark TV home screen.
+     The other tiles are blank placeholders, not real apps. */
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0f1115;
+    font-family:system-ui,Roboto,sans-serif;color:#e8e8e8}
+  .top{height:110px;display:flex;align-items:center;gap:48px;padding:0 96px;color:#9aa0a6;font-size:28px}
+  .top b{color:#fff;font-weight:600;border-bottom:4px solid #fff;padding-bottom:6px}
+  h2{margin:60px 96px 26px;font-size:34px;font-weight:600}
+  .row{display:flex;gap:30px;padding:0 96px;align-items:center;height:330px}
+  .tile{width:400px;height:225px;border-radius:10px;flex:none;background:#262a31;position:relative;overflow:hidden}
+  .tile.a{background:linear-gradient(135deg,#2d3a55,#1d2536)}
+  .tile.b{background:linear-gradient(135deg,#3b2d4a,#231b2e)}
+  .tile.c{background:linear-gradient(135deg,#24453c,#162a24)}
+  .tile.d{background:linear-gradient(135deg,#4a3b26,#2b2217)}
+  .tile .ph{position:absolute;left:28px;bottom:26px;width:150px;height:16px;border-radius:8px;background:rgba(255,255,255,.18)}
+  .ours{width:440px;height:248px;outline:6px solid #fff;outline-offset:4px;box-shadow:0 20px 50px rgba(0,0,0,.6);background:#1a1714}
+  .ours img{width:100%;height:100%;display:block;border-radius:10px}
+  .label{padding:0 96px;margin-top:6px;font-size:28px;color:#fff}
+  .label span{display:inline-block;width:440px;margin-left:430px}
+  .icons{position:absolute;left:96px;bottom:70px;display:flex;gap:60px;align-items:flex-end;color:#9aa0a6;font-size:22px}
+  .icons div{text-align:center}
+  .icons img{display:block;margin:0 auto 12px}
+  .note{position:absolute;right:96px;bottom:70px;color:#6b7078;font-size:22px;text-align:right}
+</style></head><body>
+  <div class="top"><span>Home</span><b>Your apps</b><span>Settings</span></div>
+  <h2>Your Apps &amp; Channels</h2>
+  <div class="row">
+    <div class="tile a"><div class="ph"></div></div>
+    <div class="tile ours"><img src="../app/src/main/res/drawable-xhdpi/banner.png" alt=""></div>
+    <div class="tile b"><div class="ph"></div></div>
+    <div class="tile c"><div class="ph"></div></div>
+  </div>
+  <div class="label"><span>Signage Player</span></div>
+  <div class="icons">
+    <div><img src="mark.svg" width="192" height="192">App icon</div>
+    <div><img src="mark.svg" width="96" height="96">Medium</div>
+    <div><img src="mark.svg" width="48" height="48">Small</div>
+    <div><img src="../app/src/main/res/drawable-mdpi/banner.png" width="320" height="180">Banner, actual size</div>
+  </div>
+  <div class="note">Preview only. Other tiles are placeholders.<br>The highlighted tile is Signage Player, selected.</div>
+</body></html>

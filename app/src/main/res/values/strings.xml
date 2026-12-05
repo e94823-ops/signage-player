@@ -13,5 +13,6 @@
     <string name="settings_save">Save</string>
     <string name="settings_cancel">Cancel</string>
     <string name="settings_bad_url">Enter a web link, such as example.com/sign</string>
+    <string name="back_again_to_exit">Press Back again to close the sign</string>
     <string name="settings_hint">Open this screen any time with the remote\'s Menu (≡) button.</string>
 </resources>

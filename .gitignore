@@ -8,3 +8,5 @@ signing.properties
 *.keystore
 .kotlin/
 node_modules/
+branding/preview*.png
+branding/appstore/preview-*.png
