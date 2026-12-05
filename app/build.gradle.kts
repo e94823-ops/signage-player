@@ -30,9 +30,9 @@ android {
     defaultConfig {
         applicationId = "com.signage.player"
         minSdk = 22          // Fire OS 5 (oldest Fire TV sticks still in use)
-        targetSdk = 30       // Fire OS 8 is API 30; keeps background behaviour predictable
-        versionCode = 8
-        versionName = "0.3.4"
+        targetSdk = 34       // Amazon requires API 34 for Fire TV submissions (Fire OS 14)
+        versionCode = 9
+        versionName = "0.3.5"
 
         buildConfigField("String", "DEFAULT_URL", "\"$defaultSignageUrl\"")
         buildConfigField("String", "DEMO_URL", "\"$demoSignageUrl\"")
@@ -75,7 +75,7 @@ android {
         jvmTarget = "17"
     }
     lint {
-        // targetSdk is deliberately below Play Store minimums; this app is sideloaded.
+        // Fire TV only: Play Store target rules do not apply.
         disable += "ExpiredTargetSdkVersion"
         abortOnError = false
     }
