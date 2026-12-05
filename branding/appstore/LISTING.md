@@ -8,7 +8,7 @@ Paste these into the Amazon Developer Console (App Setup). Limits are Amazon's.
 - **App SKU:** com.signage.player
 - **Category:** Utilities (closest fit; "Productivity" is the alternative)
 - **Customer support email / website:** your choice. The website can be
-  https://e94823-ops.github.io/signage-player/
+  https://signage.apptoolz.dev/
   (the email and phone come from My Settings → Company Profile)
 
 ## Availability and pricing
@@ -70,7 +70,7 @@ business, sign, screen
   Amazon's own Appstore wrapper adds Amazon analytics to every app; that's Amazon's
   collection, covered by Amazon's notice, and the privacy page says so.)
   A privacy policy URL is therefore optional; one is ready at
-  https://e94823-ops.github.io/signage-player/privacy/ once published.
+  https://signage.apptoolz.dev/privacy/ once published.
 - **Content rating questionnaire:** None for all subject matter (violence, drugs, nudity,
   sex, intolerance, profanity, academic). Additional information:
   - Account creation / personal data collection: No

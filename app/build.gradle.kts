@@ -10,7 +10,7 @@ plugins {
 // ---------------------------------------------------------------------------
 val defaultSignageUrl = ""
 // Offered on the set-up screen as "Use the demo sign".
-val demoSignageUrl = "https://e94823-ops.github.io/signage-player/demo/"
+val demoSignageUrl = "https://signage.apptoolz.dev/demo/"
 
 android {
     namespace = "com.signage.player"
@@ -20,8 +20,8 @@ android {
         applicationId = "com.signage.player"
         minSdk = 22          // Fire OS 5 (oldest Fire TV sticks still in use)
         targetSdk = 30       // Fire OS 8 is API 30; keeps background behaviour predictable
-        versionCode = 4
-        versionName = "0.3.0"
+        versionCode = 5
+        versionName = "0.3.1"
 
         buildConfigField("String", "DEFAULT_URL", "\"$defaultSignageUrl\"")
         buildConfigField("String", "DEMO_URL", "\"$demoSignageUrl\"")
