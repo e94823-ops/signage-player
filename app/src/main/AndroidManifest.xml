@@ -38,7 +38,8 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:label="@string/settings_title"
-            android:theme="@style/Theme.Signage.Settings" />
+            android:theme="@style/Theme.Signage.Settings"
+            android:windowSoftInputMode="stateHidden" />
 
         <receiver
             android:name=".BootReceiver"

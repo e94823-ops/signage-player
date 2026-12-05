@@ -85,7 +85,9 @@ class SettingsActivity : Activity() {
             addView(label(R.string.settings_hint, 14f))
         }
         setContentView(ScrollView(this).apply { addView(column) })
-        urlField.requestFocus()
+        // Start on a button, not the link box: on Fire TV a focused text box opens the
+        // full-screen keyboard straight away and hides the rest of this screen.
+        (if (firstRun) demo else save).requestFocus()
     }
 
     private fun label(res: Int, size: Float) = TextView(this).apply {

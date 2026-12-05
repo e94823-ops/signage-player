@@ -103,7 +103,7 @@ business, sign, screen
 | Large icon, 512×512 | `icon-512.png` | Draft: awaiting approval |
 | Screenshot 1: demo sign | `screenshot-1-demo-sign.png` | Draft: awaiting approval |
 | Screenshot 2: welcome screen | `screenshot-2-welcome.png` | Draft: awaiting approval |
-| Screenshot 3: set-up screen | — | Needs a capture from a real Fire TV |
+| Screenshot 3: set-up screen | `screenshot-3-setup.png` | Draft: awaiting approval (captured from a Fire TV) |
 
 ## App file
 

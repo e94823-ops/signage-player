@@ -47,6 +47,9 @@ class MainActivity : Activity() {
     private var lastBackPress = 0L
     /** The link last asked for (not webView.url, which changes when the site redirects). */
     private var loadedUrl: String? = null
+    // Set when a new page (or the welcome screen) is loaded, so Back can't return to
+    // whatever was showing before it.
+    private var forgetHistoryOnFinish = false
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
     private var legacyNetworkReceiver: BroadcastReceiver? = null
 
@@ -216,6 +219,7 @@ class MainActivity : Activity() {
             pageFailed = false
             loadedUrl = prefs.url
             statusText.visibility = View.GONE
+            forgetHistoryOnFinish = true
             webView?.loadUrl(WELCOME_URL)
             return
         }
@@ -223,6 +227,7 @@ class MainActivity : Activity() {
         Log.i(TAG, "Loading $url")
         pageFailed = false
         loadedUrl = url
+        forgetHistoryOnFinish = true
         webView?.loadUrl(url)
     }
 
@@ -243,6 +248,10 @@ class MainActivity : Activity() {
     private inner class SignageWebViewClient : WebViewClient() {
         override fun onPageFinished(view: WebView, url: String) {
             if (!pageFailed) statusText.visibility = View.GONE
+            if (forgetHistoryOnFinish) {
+                forgetHistoryOnFinish = false
+                view.clearHistory()
+            }
         }
 
         @android.annotation.TargetApi(23)
