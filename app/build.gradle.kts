@@ -31,8 +31,8 @@ android {
         applicationId = "com.signage.player"
         minSdk = 22          // Fire OS 5 (oldest Fire TV sticks still in use)
         targetSdk = 30       // Fire OS 8 is API 30; keeps background behaviour predictable
-        versionCode = 7
-        versionName = "0.3.3"
+        versionCode = 8
+        versionName = "0.3.4"
 
         buildConfigField("String", "DEFAULT_URL", "\"$defaultSignageUrl\"")
         buildConfigField("String", "DEMO_URL", "\"$demoSignageUrl\"")
