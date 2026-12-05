@@ -1,0 +1,16 @@
+<!-- Signage Player mark: a page pinned to a TV. Master artwork for all icon sizes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#C2410C"/>
+  <!-- TV -->
+  <rect x="44" y="118" width="424" height="262" rx="22" fill="#1A1714"/>
+  <rect x="120" y="380" width="26" height="30" rx="6" fill="#1A1714"/>
+  <rect x="366" y="380" width="26" height="30" rx="6" fill="#1A1714"/>
+  <!-- the page, folded corner -->
+  <path d="M138 160 H330 L374 204 V350 H138 Z" fill="#F3EEE3"/>
+  <path d="M330 160 V204 H374 Z" fill="#CFC4B0"/>
+  <rect x="168" y="214" width="132" height="28" rx="5" fill="#1A1714"/>
+  <rect x="168" y="262" width="176" height="16" rx="8" fill="#7A7064"/>
+  <rect x="168" y="296" width="120" height="16" rx="8" fill="#7A7064"/>
+  <!-- the pin -->
+  <circle cx="256" cy="160" r="30" fill="#C2410C" stroke="#1A1714" stroke-width="12"/>
+</svg>
