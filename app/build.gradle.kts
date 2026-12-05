@@ -1,7 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+// Permanent release key, created once with tools/make-signing-key.sh.
+// signing.properties is never committed. Without it, release builds fall back to the
+// debug key (fine for testing; such builds can't update copies signed with the real key).
+val signingProps = Properties().apply {
+    val f = rootProject.file("signing.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val hasReleaseKey = signingProps.getProperty("storeFile") != null
 
 // ---------------------------------------------------------------------------
 // Page shown on first run. Leave it empty for the public app: the stick then
@@ -33,12 +44,26 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(signingProps.getProperty("storeFile"))
+                storePassword = signingProps.getProperty("storePassword")
+                keyAlias = signingProps.getProperty("keyAlias")
+                keyPassword = signingProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signs the release with the debug key so it installs without extra setup.
-            // Swap in your own signing config before you hand the APK to anyone else.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseKey) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn("signing.properties not found: signing the release with the DEBUG key.")
+                signingConfigs.getByName("debug")
+            }
         }
     }
 

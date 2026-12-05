@@ -52,10 +52,11 @@ The app file is written to `app/build/outputs/apk/release/app-release.apk`.
 If `gradlew` is missing, run `gradle wrapper --gradle-version 8.10.2` once
 (or open the folder in Android Studio, which creates it).
 
-The release build is signed with your computer's debug key so it installs without extra
-setup. Before giving the app to other people, create your own signing key and add it to
-`app/build.gradle.kts`. Keep using the same key afterwards: Android refuses an update
-signed with a different key.
+Release builds are signed with the permanent key when `signing.properties` exists
+(create both once with `bash tools/make-signing-key.sh`; neither is ever committed).
+Without it they fall back to your computer's debug key, which is fine for testing only.
+Keep the key file and its password backed up: Android refuses an update signed with a
+different key, so a lost key means everyone has to uninstall and reinstall.
 
 ## Installing on a stick
 
