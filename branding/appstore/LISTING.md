@@ -7,9 +7,9 @@ Paste these into the Amazon Developer Console (App Setup). Limits are Amazon's.
 - **App title:** Signage Player
 - **App SKU:** com.signage.player
 - **Category:** Utilities (closest fit; "Productivity" is the alternative)
-- **Customer support email / website:** your choice. The website can be
-  https://signage.apptoolz.dev/
-  (the email and phone come from My Settings → Company Profile)
+- **Customer support email:** support@apptoolz.dev (forwards to your inbox)
+- **Customer support website:** https://signage.apptoolz.dev/
+  (enter both under My Settings → Company Profile; phone is optional)
 
 ## Availability and pricing
 
