@@ -6,7 +6,7 @@
 //
 // No analytics: GitHub itself counts downloads of release files.
 (function () {
-  var REPO_OVERRIDE = "";
+  var REPO_OVERRIDE = "e94823-ops/signage-player";
   var ASSET = "SignagePlayer.apk";
 
   function detectRepo() {
