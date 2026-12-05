@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 16:9 tile shown on the Fire TV home screen. Replace with your own 320x180 artwork if you like. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#1F2937" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#F9FAFB" android:pathData="M112,40h96a6,6 0,0 1,6 6v62a6,6 0,0 1,-6 6h-96a6,6 0,0 1,-6 -6v-62a6,6 0,0 1,6 -6z" />
+    <path android:fillColor="#2563EB" android:pathData="M114,48h92v56h-92z" />
+    <path android:fillColor="#F9FAFB" android:pathData="M146,120h28v10h14v6h-56v-6h14z" />
+</vector>

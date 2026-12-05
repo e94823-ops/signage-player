@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Signage Player</string>
+    <string name="status_retrying">Can\'t load the page (%1$s). Trying again in 30 seconds…</string>
+    <string name="settings_title">Signage settings</string>
+    <string name="settings_url">Page link</string>
+    <string name="settings_reload">Reload every … minutes (0 = never)</string>
+    <string name="settings_desktop">Show the desktop version of the page</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_bad_url">The link must start with http:// or https://</string>
+    <string name="settings_hint">Open this screen any time with the remote\'s Menu (≡) button.</string>
+</resources>

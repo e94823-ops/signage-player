@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signage Player: a free full-screen web page for Fire TV</title>
+  <meta name="description" content="A free app that shows one web page full-screen on a Fire TV stick and keeps it showing. No account, no ads, no tracking.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#download">Skip to download</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Signage Player</span></a>
+      <nav aria-label="Page sections">
+        <a href="#install">Install</a>
+        <a href="#setup">Set up</a>
+        <a href="#faq">Questions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>One web page, on your TV, <em>all day</em>.</h1>
+          <p class="lede">Signage Player is a free app for Fire TV sticks. It shows the page you pick, full-screen, and keeps it there. Wi-Fi drops, power cuts and crashes included.</p>
+
+          <p class="cta"><a id="download" class="button" href="#install">Download for Fire TV</a></p>
+          <p class="release-info" id="release-info" aria-live="polite"></p>
+          <p class="fine">Free. No account, no ads, no tracking. <a href="#vega">Check your stick first.</a></p>
+        </div>
+
+        <figure class="sign" aria-hidden="true">
+          <div class="screen">
+            <div class="menu">
+              <div class="menu-head"><span>Today at the counter</span><span>07:45</span></div>
+              <ul>
+                <li><span>Flat white</span><i></i><b>3.40</b></li>
+                <li><span>Filter coffee</span><i></i><b>2.60</b></li>
+                <li><span>Cinnamon bun</span><i></i><b>3.10</b></li>
+                <li><span>Soup of the day</span><i></i><b>5.80</b></li>
+              </ul>
+              <p>Oat milk is always free.</p>
+            </div>
+          </div>
+          <figcaption>An example: a menu board. Any web page works.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap does" aria-labelledby="does-title">
+      <h2 id="does-title">What it does</h2>
+      <dl>
+        <div><dt>Stays awake</dt><dd>No browser bars, no screensaver. Your page fills the screen.</dd></div>
+        <div><dt>Tries again</dt><dd>If the page won't load, it retries. When Wi-Fi comes back, it reloads.</dd></div>
+        <div><dt>Refreshes itself</dt><dd>Reloads on a timer, every 60 minutes unless you change it.</dd></div>
+        <div><dt>Restarts after a crash</dt><dd>If the app falls over, it picks itself up.</dd></div>
+        <div><dt>Opens at power-on</dt><dd>After a power cut, the sign comes back without a visit. <a href="#boot">Some sticks need a small extra app.</a></dd></div>
+        <div><dt>Can't be closed by accident</dt><dd>The Back button is ignored. Home leaves the sign.</dd></div>
+        <div><dt>Set up with the remote</dt><dd>Press Menu (≡) to change the link, the reload timer or desktop mode.</dd></div>
+        <div><dt>Keeps to itself</dt><dd>No account, no ads, no analytics. It only talks to the page you give it.</dd></div>
+      </dl>
+    </section>
+
+    <section class="vega" id="vega" aria-labelledby="vega-title">
+      <div class="wrap vega-row">
+        <h2 id="vega-title">Check your stick before you start.</h2>
+        <div>
+          <p>Open <span class="path">Settings → My Fire TV → About</span>.</p>
+          <p><strong>Fire OS:</strong> this app works. The Fire TV Stick 4K Max is the clearest one still on sale.</p>
+          <p><strong>Vega OS:</strong> this app will not install. Newer sticks, such as the Fire TV Stick 4K Select and the 2026 Fire TV Stick 4K and HD, only accept apps from the Amazon Appstore.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap steps-sec" id="install" aria-labelledby="install-title">
+      <header class="sec-head">
+        <h2 id="install-title">Install</h2>
+        <p>About five minutes. You only need the remote.</p>
+      </header>
+      <ol class="steps">
+        <li>
+          <h3>Get Downloader</h3>
+          <p>Search the Appstore on your Fire TV for <strong>Downloader</strong> and install it. It's free.</p>
+        </li>
+        <li>
+          <h3>Let it install apps</h3>
+          <p>Go to <span class="path">Settings → My Fire TV → About</span> and click the device name 7 times. Then open <span class="path">Developer Options → Install unknown apps</span> and switch on <strong>Downloader</strong>.</p>
+        </li>
+        <li>
+          <h3>Open this page in Downloader</h3>
+          <p>Type <code class="addr" id="page-address">this page's address</code> into Downloader and press <strong>Go</strong>. Then select <strong>Download for Fire TV</strong>.</p>
+        </li>
+        <li>
+          <h3>Install it</h3>
+          <p>Choose <strong>Install</strong>, then <strong>Done</strong>. If asked, <strong>Delete</strong> removes only the leftover file, not the app.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="setup" id="setup" aria-labelledby="setup-title">
+      <div class="wrap steps-sec">
+        <header class="sec-head">
+          <h2 id="setup-title">Set up your sign</h2>
+          <p>Point it at your page and leave it.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <h3>Open the app</h3>
+            <p>Find Signage Player under <span class="path">Your Apps &amp; Channels</span> on the home screen.</p>
+          </li>
+          <li>
+            <h3>Enter your link</h3>
+            <p>Press <span class="key" aria-label="Menu">≡</span> <strong>Menu</strong> on the remote, type the link to your page and choose <strong>Save</strong>.</p>
+          </li>
+          <li>
+            <h3>Turn off the screensaver</h3>
+            <p><span class="path">Settings → Display → Screensaver → Start Time → Never</span></p>
+          </li>
+          <li>
+            <h3>Pull the plug</h3>
+            <p>Unplug the stick and plug it back in. The sign should return on its own. If it doesn't, <a href="#boot">read this</a>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <header class="sec-head">
+        <h2 id="faq-title">Questions</h2>
+      </header>
+      <div class="faq-list">
+        <details>
+          <summary>Does it cost anything?</summary>
+          <p>No. The app is free, with no ads and no paid tier. You only need somewhere to host your own page.</p>
+        </details>
+        <details>
+          <summary>What can I show?</summary>
+          <p>Any web page: menus, timetables, notices, slideshows, queue boards, dashboards. Video on the page plays too. For live information, have your page fetch new data every few seconds. The app also reloads on a timer (60 minutes by default) as a safety net.</p>
+        </details>
+        <details id="boot">
+          <summary>It doesn't start by itself after a restart.</summary>
+          <p>Some newer Fire OS sticks block apps from opening themselves at start-up. Install the free <strong>Launch on Boot</strong> app, turn on only its top option, and pick <strong>Signage Player</strong>.</p>
+        </details>
+        <details>
+          <summary>How do I leave the sign?</summary>
+          <p>Press <strong>Home</strong>. Back is ignored on purpose, so nobody closes the sign by accident.</p>
+        </details>
+        <details>
+          <summary>My page looks like the phone version.</summary>
+          <p>Press <strong>Menu</strong> and turn on <strong>Show the desktop version of the page</strong>. It's on by default.</p>
+        </details>
+        <details>
+          <summary>Does it collect any data?</summary>
+          <p>No. The app has no analytics and no account, and only connects to the page you enter. This website has no cookies or tracking. The app file is hosted on GitHub, which counts downloads.</p>
+        </details>
+        <details>
+          <summary>Will it work on my new Fire TV stick?</summary>
+          <p>Only if it runs Fire OS. Check <span class="path">Settings → My Fire TV → About</span>. <a href="#vega">More here.</a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <p>Signage Player is free to use. Not affiliated with Amazon. Fire TV is a trademark of Amazon.com, Inc.</p>
+      <a id="source-link" href="#">Releases and source</a>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
